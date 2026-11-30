@@ -33,8 +33,9 @@ format. Everything there applies, with the changes below. **This brief wins wher
 1. Cold start: opening animation, then the first screen. Time it roughly (screenshots).
 2. "Get started": the pre-account questions, then create an account with e-mail + password.
    Try once with a bad e-mail (`abc`) and a too-short password first, and note the messages.
-3. Finish the short onboarding (skills, what you build, who you look for, home country).
-   Choose a city like London. Allow or deny location as your persona would; note the pre-prompt.
+3. Finish the short profile setup: your name and role, your home country (it asks you to confirm),
+   your project's stage and what you want from Nector. Skills, your work and a photo are optional and are
+   offered on the waitlist; location is asked later in Discover, not here.
 4. You should reach "confirm your e-mail" and/or the **waitlist**. Check: wording makes sense,
    Resend works (a message, no crash), Check status, Edit profile and the three optional
    suggestions if shown.
