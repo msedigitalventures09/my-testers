@@ -161,6 +161,8 @@ jobs:
           BUILD_COMMAND: ${{ inputs.android_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
+          PREBUILT_APK_URL: ${{ secrets.PREBUILT_APK_URL }}   # optional: a private download link for android_build
+          PREBUILT_IOS_URL: ${{ secrets.PREBUILT_IOS_URL }}   # optional: a private download link for ios_build
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
@@ -224,6 +226,8 @@ jobs:
           BUILD_COMMAND: ${{ inputs.ios_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
+          PREBUILT_APK_URL: ${{ secrets.PREBUILT_APK_URL }}   # optional: a private download link for android_build
+          PREBUILT_IOS_URL: ${{ secrets.PREBUILT_IOS_URL }}   # optional: a private download link for ios_build
           ARTIFACT: ${{ inputs.ios_app_path }}
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
@@ -284,6 +288,11 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Test logins for the brief (optional TEST_LOGINS secret, never printed)
+        env: { LOGINS: "${{ secrets.TEST_LOGINS }}" }
+        run: |
+          if [ -n "$LOGINS" ]; then printf '%s\n' "$LOGINS" > briefs/test-logins.md; echo "Test logins written for the agent"; else echo "No TEST_LOGINS secret"; fi
 
       - name: Bug report to reproduce
         if: inputs.bug_report != ''
@@ -444,6 +453,11 @@ jobs:
             d com.apple.Preferences $k -bool YES; d com.apple.keyboard.preferences $k -bool YES
           done
           xcrun simctl shutdown "$UDID" && xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b >/dev/null
+
+      - name: Test logins for the brief (optional TEST_LOGINS secret, never printed)
+        env: { LOGINS: "${{ secrets.TEST_LOGINS }}" }
+        run: |
+          if [ -n "$LOGINS" ]; then printf '%s\n' "$LOGINS" > briefs/test-logins.md; echo "Test logins written for the agent"; else echo "No TEST_LOGINS secret"; fi
 
       - name: Bug report to reproduce
         if: inputs.bug_report != ''
