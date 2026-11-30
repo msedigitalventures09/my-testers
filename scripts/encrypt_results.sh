@@ -4,6 +4,10 @@
 set -euo pipefail
 NAME=${1:-results}
 mkdir -p results results.enc
+# Typed credentials out of the package first: the shared accounts' passwords (LOGINS, from the TEST_LOGINS
+# secret on the testers' encrypt step) and the throwaway ones a brief makes up. If it fails, the package is still
+# encrypted below, with a warning.
+python3 scripts/redact_credentials.py results || echo "::warning::credential redaction failed; the results are still encrypted"
 tar czf results.tgz results
 KEY=$(openssl rand -hex 32)
 echo "::add-mask::$KEY"

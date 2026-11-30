@@ -384,6 +384,8 @@ jobs:
         run: git checkout -- scripts results_public.pem
       - name: Encrypt results
         if: always()
+        # LOGINS (the shared test passwords) only so scripts/redact_credentials.py can take them out of the package
+        env: { LOGINS: "${{ secrets.TEST_LOGINS }}" }
         run: bash scripts/encrypt_results.sh "${{ matrix.persona }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -494,6 +496,8 @@ jobs:
         run: git checkout -- scripts results_public.pem
       - name: Encrypt results
         if: always()
+        # LOGINS (the shared test passwords) only so scripts/redact_credentials.py can take them out of the package
+        env: { LOGINS: "${{ secrets.TEST_LOGINS }}" }
         run: bash scripts/encrypt_results.sh "${{ matrix.persona }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -566,6 +570,8 @@ jobs:
         run: git checkout -- scripts results_public.pem
       - name: Encrypt results
         if: always()
+        # LOGINS (the shared test passwords) only so scripts/redact_credentials.py can take them out of the package
+        env: { LOGINS: "${{ secrets.TEST_LOGINS }}" }
         run: bash scripts/encrypt_results.sh "${{ matrix.persona }}"
       - uses: actions/upload-artifact@v4
         if: always()
