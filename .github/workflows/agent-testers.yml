@@ -195,7 +195,7 @@ jobs:
   build-ios:
     needs: plan
     if: needs.plan.outputs.ios != '[]'
-    runs-on: macos-15
+    runs-on: macos-26   # Xcode 26.4+ (macos-15 stops at 26.3): Nector's age-signals module uses the iOS 26.4 SDK
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
