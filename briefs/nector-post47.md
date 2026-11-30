@@ -26,8 +26,11 @@ say so.
 3. On the waitlist, scroll to the bottom → **Delete account** → **Continue**.
 4. Tap the e-mail field of "Confirm deletion". 📸 **with the keyboard open**: can you see the sentence, both
    fields and both buttons? Which field has the focus outline?
-5. Type your address. Press the keyboard's action key with `adb shell input keyevent 66`. 📸 with the keyboard
-   open: did the focus move to the password field, and is that field visible above the keyboard?
+5. Type your address, one character at a time if you type with `adb shell input text` (a whole value at once
+   loses characters in this form). Then tap the **keyboard's own action key** (the arrow at the bottom right of
+   the on-screen keyboard), not `adb shell input keyevent 66`: that sends a hardware Enter, which closes the
+   keyboard in React Native's Android fields. 📸 with the keyboard open: did the focus move to the password field,
+   and is that field visible above the keyboard?
 6. Type your password. 📸 with the keyboard open: is **Delete account** visible and tappable without closing the
    keyboard? If it is, tap it with the keyboard still open; if not, say what you had to do to reach it.
 7. 📸 the result (an alert "Scheduled", then the sign-in screen).
