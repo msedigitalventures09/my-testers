@@ -26,6 +26,8 @@ npm install -g "pnpm@$PNPM_VERSION"
 (cd "$REPO" && pnpm install --frozen-lockfile)
 
 read -r -a QA_ENV <<< "${BUILD_ARGS_SECRET:-}"
+# Settings shows the commit the app was built from: the one checked out, not a value fixed in the secret.
+QA_ENV+=("EAS_BUILD_GIT_COMMIT_HASH=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo unknown)")
 [ "${#QA_ENV[@]}" -gt 0 ] || { echo "The BUILD_ARGS secret is empty: the qa environment is required"; exit 1; }
 
 env "${QA_ENV[@]}" CI=1 npx expo prebuild --platform ios --no-install
